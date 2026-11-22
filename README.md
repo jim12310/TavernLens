@@ -1,3 +1,9 @@
+# TavernLens
+
+A Windows overlay companion for Hearthstone Battlegrounds.
+
+Website and Windows installer: https://tavernlens.pages.dev/
+
 ## Features
 
 - Solo and Duos game detection and separate MMR tracking.
@@ -20,7 +26,9 @@ This is the source snapshot of the current Windows tracker. It is a .NET Framewo
 5. Run `node src/update-data.cjs` to populate the data directory from public sources. Optional card-art caching: `node src/cache-art.cjs`.
 6. Run `powershell -ExecutionPolicy Bypass -File Build.ps1` and launch TavernLens.exe.
 
-In Setup and sources, click Enable tracking if logging is missing, then fully restart Hearthstone and enter a match. Version 1.0.1 detects the running game installation and searches the log root and session folders. An installer is available on the website for people who do not want to build the source.
+In Setup and sources, click Enable tracking if logging is missing, then fully restart Hearthstone and enter a match. Tracking setup also removes the game's 10 MB log limit in client.config; changing that file may require administrator access. TavernLens detects the running game installation and searches the log root and session folders. An installer is available on the website for people who do not want to build the source.
+
+Current local compatibility: card build 256589, Firestone simulator 1.1.777 and reference data 3.0.219. Exact dependency versions are pinned in simulator/package.json; tested builds are listed in simulator/compatibility.json. Hero and composition rankings retain the build reported by their source. Recent previous-patch hero rankings appear with a "prev patch" label, and the source/build status is shown throughout the app.
 
 ## Repository contents
 
@@ -33,7 +41,7 @@ Personal settings, ratings, match history, sessions, downloaded card caches, com
 
 ## Attribution
 
-Independent project, not affiliated with Blizzard, HearthSim, HSReplay or Firestone. Hearthstone card artwork, names and text belong to their respective owners. Public statistics originate from [Firestone](https://www.firestoneapp.com/) and are used with permission. Cards and artwork use HearthstoneJSON. Retrieval adapters and their endpoints remain documented in the source; technical retrieval URLs are preserved separately from the statistics credit. Combat simulation uses Firestone packages. See GAME-READER-NOTICE.txt and simulator/THIRD-PARTY-NOTICES.txt for third-party components.
+Independent project, not affiliated with Blizzard, HearthSim, HSReplay or Firestone. Hearthstone card artwork, names and text belong to their respective owners. Card data uses HearthstoneJSON. Public statistics are retrieved directly from Firestone's public statistics endpoints; their retrieval URLs remain documented in the source code for provenance. Combat simulation uses Firestone packages. See GAME-READER-NOTICE.txt and simulator/THIRD-PARTY-NOTICES.txt for third-party components.
 
 No blanket license is granted here for third-party code or artwork. A project-wide license has not yet been selected.
 
